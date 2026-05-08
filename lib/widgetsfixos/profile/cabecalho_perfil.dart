@@ -51,22 +51,46 @@ class CabecalhoPerfil extends StatelessWidget {
 
   // ── Avatar com borda gradiente ──────────────────────────────────
   Widget _avatar() {
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: const BoxDecoration(
-        shape: BoxShape.circle,
-      ),
-      child: Container(
-        padding: const EdgeInsets.all(2),
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          color: CupertinoColors.systemBackground,
+    return Stack(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(3),
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+          ),
+          child: Container(
+            padding: const EdgeInsets.all(2),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: CupertinoColors.systemBackground,
+            ),
+            child: CircleAvatar(
+              radius: 42,
+              backgroundImage: NetworkImage(urlAvatar),
+            ),
+          ),
         ),
-        child: CircleAvatar(
-          radius: 42,
-          backgroundImage: NetworkImage(urlAvatar),
+
+        // ---- BOTÃO "+" ----
+        Positioned(
+          bottom: 2,
+          right: 2,
+          child: Container(
+            width: 22,
+            height: 22,
+            decoration: BoxDecoration(
+              color: Colors.blue,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: 2),
+            ),
+            child: const Icon(
+              Icons.add,
+              color: Colors.white,
+              size: 14,
+            ),
+          ),
         ),
-      ),
+      ],
     );
   }
 

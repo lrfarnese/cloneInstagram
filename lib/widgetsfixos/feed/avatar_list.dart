@@ -9,7 +9,7 @@ class AvatarList extends StatefulWidget {
 
 class _AvatarListState extends State<AvatarList> {
   final List<String> _names = [
-    'Ana', 'Carlos', 'Beatriz', 'Diego', 'Fernanda', 'Gabriel', 'Helena',
+    'Você', 'Ana', 'Carlos', 'Beatriz', 'Diego', 'Fernanda', 'Gabriel',
   ];
 
   void _alertPerfil(BuildContext context) {
@@ -67,6 +67,43 @@ class _AvatarListState extends State<AvatarList> {
     );
   }
 
+  // ---- AVATAR COM "+" (primeiro) ----
+  Widget _buildAvatarWithPlus() {
+    return Stack(
+      children: [
+        CircleAvatar(
+          backgroundImage: AssetImage('assets/fotoperfil.png'),
+          radius: 30,
+          backgroundColor: Colors.grey[300],
+        ),
+        Positioned(
+          bottom: 0,
+          right: 0,
+          child: Container(
+            width: 18,
+            height: 18,
+            decoration: BoxDecoration(
+              color: Colors.blue,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: 2),
+            ),
+            child: const Icon(Icons.add, color: Colors.white, size: 11),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ---- AVATAR NORMAL (demais) ----
+  Widget _buildAvatarNormal(int index) {
+    return CircleAvatar(
+      backgroundImage: NetworkImage('https://picsum.photos/seed/avatar_$index/150/150'),
+      radius: 30,
+      backgroundColor: Colors.grey[300],
+      onBackgroundImageError: (_, __) {}, // evita crash
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -77,18 +114,17 @@ class _AvatarListState extends State<AvatarList> {
         itemCount: _names.length,
         itemBuilder: (context, index) {
           return Padding(
-
-            padding: const EdgeInsets.only(right: 12,top: 5),
+            padding: const EdgeInsets.only(right: 12, top: 5),
             child: GestureDetector(
-              onTap:() => _alertPerfil(context),
+              onTap: () => _alertPerfil(context),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CircleAvatar(
-                    radius: 30,
-                    backgroundColor: Colors.black,
-                    child: const Icon(Icons.person, color: Colors.white),
-                  ),
+                  // Primeiro = foto local + "+"  |  Demais = foto aleatória
+                  index == 0
+                      ? _buildAvatarWithPlus()
+                      : _buildAvatarNormal(index),
+
                   const SizedBox(height: 4),
                   Text(
                     _names[index],
@@ -99,7 +135,6 @@ class _AvatarListState extends State<AvatarList> {
                   ),
                 ],
               ),
-
             ),
           );
         },

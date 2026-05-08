@@ -14,37 +14,37 @@ class _PostlistState extends State<PostsList> {
       child: ListView(
         children: [
           _buildPost(
-            username: 'usuario1',
+            index: 1,
+            username: 'Lucas Farnese',
             location: 'São Paulo, Brasil',
-            imageColor: Colors.red,
             likes: 123,
             caption: 'Que dia incrível! ',
           ),
           _buildPost(
-            username: 'usuario2',
+            index: 2,
+            username: 'Lucas Farnese',
             location: 'Rio de Janeiro',
-            imageColor: Colors.green,
             likes: 456,
             caption: 'Natureza é tudo ',
           ),
           _buildPost(
+            index: 3,
             username: 'usuario3',
             location: 'Belo Horizonte',
-            imageColor: Colors.blue,
             likes: 789,
             caption: 'Céu azul demais ',
           ),
           _buildPost(
+            index: 4,
             username: 'usuario4',
             location: 'Curitiba',
-            imageColor: Colors.orange,
             likes: 321,
             caption: 'Pôr do sol incrível ',
           ),
           _buildPost(
+            index: 5,
             username: 'usuario5',
             location: 'Salvador',
-            imageColor: Colors.blueGrey,
             likes: 654,
             caption: 'Saudade do mar ',
           ),
@@ -53,11 +53,10 @@ class _PostlistState extends State<PostsList> {
     );
   }
 
-
   Widget _buildPost({
+    required int index,
     required String username,
     required String location,
-    required Color imageColor,
     required int likes,
     required String caption,
   }) {
@@ -78,7 +77,7 @@ class _PostlistState extends State<PostsList> {
                 CircleAvatar(
                   radius: 20,
                   backgroundColor: Colors.grey[300],
-                  child: Icon(Icons.person, color: Colors.white),
+                  backgroundImage: AssetImage('fotoperfil.png'),
                 ),
 
                 SizedBox(width: 10),
@@ -107,9 +106,19 @@ class _PostlistState extends State<PostsList> {
           ),
 
           // ---- IMAGEM DO POST ----
-          Container(
+          Image.network(
+            'https://picsum.photos/seed/$index/600/300',
             height: 300,
-            color: imageColor,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            loadingBuilder: (context, child, progress) {
+              if (progress == null) return child;
+              return Container(
+                height: 300,
+                color: Colors.grey[200],
+                child: Center(child: CircularProgressIndicator()),
+              );
+            },
           ),
 
           // ---- BOTÕES: curtir, comentar, compartilhar, salvar ----
